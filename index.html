@@ -352,6 +352,11 @@ textarea::placeholder,input::placeholder{color:#6a6884}
   border-radius:12px;
 }
 
+.lang-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.lang-row>span{color:var(--muted);font-size:.92rem}
+.seg{display:inline-flex;background:#000;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg-btn{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:.8rem;letter-spacing:.05em;padding:6px 16px;border-radius:999px;cursor:pointer;text-transform:uppercase;transition:background .2s,color .2s}
+.seg-btn.on{background:var(--me);color:#fff}
 /* ---------- responsive: mobile & desktop ---------- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
@@ -434,41 +439,48 @@ header{padding-top:12px;padding-bottom:10px}
 </head>
 <body>
 <div id="backdrop"></div>
-<aside id="drawer" aria-label="Conversazioni">
+<aside id="drawer" aria-label="Conversazioni" data-i18n-aria="conversations">
   <div class="drawer-head">
-    <h3>Le tue chat</h3>
-    <button class="icon" id="closeDrawer" type="button" aria-label="Chiudi menu" title="Chiudi">
+    <h3 data-i18n="yourChats">Le tue chat</h3>
+    <button class="icon" id="closeDrawer" type="button" aria-label="Chiudi menu" title="Chiudi" data-i18n-aria="closeMenu" data-i18n-title="close">
       <svg class="ico" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </button>
   </div>
   <button class="drawer-new" id="drawerNewBtn" type="button">
     <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-    <span>nuova chat</span>
+    <span data-i18n="newChat">nuova chat</span>
   </button>
   <div id="convList"></div>
 </aside>
 
 <div class="app">
 <header>
-  <button class="icon" id="menuBtn" type="button" aria-label="Elenco chat" title="Le tue chat">
+  <button class="icon" id="menuBtn" type="button" aria-label="Elenco chat" title="Le tue chat" data-i18n-aria="chatList" data-i18n-title="yourChats">
     <svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
   </button>
   <div class="logo" aria-hidden="true"><img src="data:image/png;base64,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" alt="" width="28" height="28" decoding="async"></div>
   <div class="title"><b>Sage</b></div>
   <div class="pills">
-    <button class="icon" id="newBtn" type="button" aria-label="nuova chat" title="nuova chat">
+    <button class="icon" id="newBtn" type="button" aria-label="nuova chat" title="nuova chat" data-i18n-aria="newChat" data-i18n-title="newChat">
       <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
     </button>
-    <button class="icon" id="keyBtn" type="button" aria-label="Impostazioni chiave API" title="Chiave API"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/></svg></button>
+    <button class="icon" id="keyBtn" type="button" aria-label="Impostazioni chiave API" title="Chiave API" data-i18n-aria="apiSettings" data-i18n-title="apiKey"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/></svg></button>
   </div>
 </header>
 
 <section id="setup">
-  <p>Inserisci la tua chiave API di Google Gemini (gratis su aistudio.google.com). Resta salvata solo in questo browser.</p>
-  <div class="row"><input id="keyInput" type="password" placeholder="chiave api gemini" autocomplete="off"></div>
+  <div class="lang-row">
+    <span data-i18n="language">lingua</span>
+    <div class="seg" role="group" aria-label="Lingua / Language">
+      <button type="button" class="seg-btn" data-lang="it" aria-pressed="false">it</button>
+      <button type="button" class="seg-btn" data-lang="en" aria-pressed="false">en</button>
+    </div>
+  </div>
+  <p data-i18n="setupP">Inserisci la tua chiave API di Google Gemini (gratis su aistudio.google.com). Resta salvata solo in questo browser.</p>
+  <div class="row"><input id="keyInput" type="password" placeholder="chiave api gemini" data-i18n-ph="keyPh" autocomplete="off"></div>
   <div class="row">
-    <input id="modelInput" placeholder="modello (es. gemini-3.5-flash-lite)">
-    <button class="btn" id="saveKey" type="button">Salva</button>
+    <input id="modelInput" placeholder="modello (es. gemini-3.5-flash-lite)" data-i18n-ph="modelPh">
+    <button class="btn" id="saveKey" type="button" data-i18n="save">Salva</button>
   </div>
 </section>
 
@@ -477,39 +489,54 @@ header{padding-top:12px;padding-bottom:10px}
 <div id="composer">
   <div id="modeChip" class="mode-chip" aria-live="polite">
     <span id="modeLabel"></span>
-    <button id="clearMode" type="button" aria-label="Annulla modalità">✕</button>
+    <button id="clearMode" type="button" aria-label="Annulla modalità" data-i18n-aria="cancelMode">✕</button>
   </div>
   <div id="preview"></div>
   <div id="form">
     <input id="galleryInput" type="file" accept="image/*" hidden>
     <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
     <div class="img-wrap">
-      <button id="imgBtn" type="button" aria-label="Aggiungi foto" aria-haspopup="true" aria-expanded="false" title="Aggiungi foto">
+      <button id="imgBtn" type="button" aria-label="Aggiungi foto" aria-haspopup="true" aria-expanded="false" title="Aggiungi foto" data-i18n-aria="addPhoto" data-i18n-title="addPhoto">
         <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
       </button>
       <div id="imgMenu" role="menu">
         <button class="menu-item" id="pickCamera" type="button" role="menuitem">
           <svg class="ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          <span>Scatta una foto</span>
+          <span data-i18n="takePhoto">Scatta una foto</span>
         </button>
         <button class="menu-item" id="pickGallery" type="button" role="menuitem">
           <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <span>Scegli dalla galleria</span>
+          <span data-i18n="pickGallery">Scegli dalla galleria</span>
         </button>
         <button class="menu-item" id="makeDiagram" type="button" role="menuitem">
           <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="8.5" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h4M6.5 10v7h2M17.5 10v7h-2"/></svg>
-          <span>Crea schema</span>
+          <span data-i18n="makeDiagram">Crea schema</span>
         </button>
         <button class="menu-item" id="makeImage" type="button" role="menuitem">
           <svg class="ico" viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></svg>
-          <span>Crea immagine</span>
+          <span data-i18n="makeImage">Crea immagine</span>
         </button>
       </div>
     </div>
-    <textarea id="q" rows="1" placeholder="scrivi qui o incolla una foto…" aria-label="Messaggio"></textarea>
-    <button id="send" type="button" aria-label="Invia"><svg class="ico" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></button>
+    <textarea id="q" rows="1" placeholder="scrivi qui o incolla una foto…" aria-label="Messaggio" data-i18n-ph="qPh" data-i18n-aria="message"></textarea>
+    <button id="send" type="button" aria-label="Invia" data-i18n-aria="send"><svg class="ico" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></button>
   </div>
 </div>
+</div>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizzazione ingrandita" data-i18n-aria="zoomedView">
+  <div class="lb-top">
+    <div class="lb-title" id="lbTitle">Anteprima</div>
+    <div class="lb-controls">
+      <button class="lb-btn" id="lbZoomOut" type="button" title="Riduci" data-i18n-title="zoomOut">−</button>
+      <button class="lb-btn" id="lbZoomReset" type="button" title="Dimensione originale" data-i18n-title="originalSize">100%</button>
+      <button class="lb-btn" id="lbZoomIn" type="button" title="Ingrandisci" data-i18n-title="zoomIn">+</button>
+      <button class="lb-btn" id="lbClose" type="button" data-i18n="closeX">Chiudi ✕</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <div class="lb-inner" id="lbInner"></div>
+  </div>
 </div>
 
 <script>
@@ -523,6 +550,62 @@ const store = {
 let conversations = []; // [{ id, title, subject, grade, updatedAt, messages }]
 let currentId = null;
 let pendingImage = null; // { mimeType, data, dataUrl }
+
+
+/* ---------- lingua / language ---------- */
+const I18N = {
+  it:{language:'lingua',conversations:'Conversazioni',yourChats:'Le tue chat',closeMenu:'Chiudi menu',close:'Chiudi',newChat:'nuova chat',chatList:'Elenco chat',
+    apiSettings:'Impostazioni chiave API',apiKey:'Chiave API',
+    setupP:'Inserisci la tua chiave API di Google Gemini (gratis su aistudio.google.com). Resta salvata solo in questo browser.',
+    keyPh:'chiave api gemini',modelPh:'modello (es. gemini-3.5-flash-lite)',save:'Salva',cancelMode:'Annulla modalità',addPhoto:'Aggiungi foto',
+    takePhoto:'Scatta una foto',pickGallery:'Scegli dalla galleria',makeDiagram:'Crea schema',makeImage:'Crea immagine',
+    qPh:'scrivi qui o incolla una foto…',message:'Messaggio',send:'Invia',zoomedView:'Visualizzazione ingrandita',zoomOut:'Riduci',
+    originalSize:'Dimensione originale',zoomIn:'Ingrandisci',closeX:'Chiudi ✕',
+    deleteChat:'Elimina chat',photoPreview:'Anteprima foto',removePhoto:'Rimuovi foto',
+    emptyH:'Su cosa lavoriamo oggi?',emptyP:'chiedi una domanda o carica una foto degli esercizi',
+    thinking:'Sto pensando',exercisePhoto:'Foto esercizio',helpExercise:'Aiutami con questo esercizio',
+    modeDiagram:"modalità: crea schema (descrivi l'argomento o i punti chiave)",modeDiagramPh:"es. schema sulle frazioni equivalenti o sul ciclo dell'acqua…",
+    modeImage:'modalità: crea immagine (descrivi cosa disegnare)',modeImagePh:'es. disegno di un triangolo rettangolo con cateti e ipotenusa…',
+    scheme:'Schema',image:'Immagine',zoom:'Ingrandisci',dlScheme:'Scarica schema (SVG)',dlImage:'Scarica immagine',error:'Errore',
+    needKey:'prima inserisci la chiave api gemini qui sopra e premi salva, poi invia di nuovo.',
+    netErr:"non riesco a contattare google. apri il file scaricato direttamente nel browser (non dall'anteprima della chat), disattiva eventuali blocchi pubblicità/vpn e controlla la connessione.",
+    geminiErr:'errore di gemini: ',
+    hereScheme:'Ecco lo schema su: ',hereScheme2:'Ecco uno schema su: ',hereVisual:'Ecco una rappresentazione visiva per: ',hereReq:'Ecco quanto richiesto su: ',
+    speakerAi:'Assistente',speakerUser:'Studente',userPhoto:"[Foto allegata dall'utente]"},
+  en:{language:'language',conversations:'Conversations',yourChats:'Your chats',closeMenu:'Close menu',close:'Close',newChat:'new chat',chatList:'Chat list',
+    apiSettings:'API key settings',apiKey:'API key',
+    setupP:'Enter your Google Gemini API key (free at aistudio.google.com). It is saved only in this browser.',
+    keyPh:'gemini api key',modelPh:'model (e.g. gemini-3.5-flash-lite)',save:'Save',cancelMode:'Cancel mode',addPhoto:'Add photo',
+    takePhoto:'Take a photo',pickGallery:'Choose from gallery',makeDiagram:'Create diagram',makeImage:'Create image',
+    qPh:'type here or paste a photo…',message:'Message',send:'Send',zoomedView:'Enlarged view',zoomOut:'Zoom out',
+    originalSize:'Original size',zoomIn:'Zoom in',closeX:'Close ✕',
+    deleteChat:'Delete chat',photoPreview:'Photo preview',removePhoto:'Remove photo',
+    emptyH:'What are we working on today?',emptyP:'ask a question or upload a photo of the exercises',
+    thinking:'Thinking',exercisePhoto:'Exercise photo',helpExercise:'Help me with this exercise',
+    modeDiagram:'mode: create diagram (describe the topic or key points)',modeDiagramPh:'e.g. diagram of equivalent fractions or the water cycle…',
+    modeImage:'mode: create image (describe what to draw)',modeImagePh:'e.g. drawing of a right triangle with legs and hypotenuse…',
+    scheme:'Diagram',image:'Image',zoom:'Zoom',dlScheme:'Download diagram (SVG)',dlImage:'Download image',error:'Error',
+    needKey:'first enter your gemini api key above and press save, then send again.',
+    netErr:"can't reach google. open the downloaded file directly in the browser (not from a chat preview), turn off any ad blocker/vpn and check your connection.",
+    geminiErr:'gemini error: ',
+    hereScheme:'Here is the diagram on: ',hereScheme2:'Here is a diagram on: ',hereVisual:'Here is a visual for: ',hereReq:'Here is what you asked for on: ',
+    speakerAi:'Assistant',speakerUser:'Student',userPhoto:'[Photo attached by the user]'}
+};
+let LANG = (() => { const v = store.get('lang'); if(v === 'it' || v === 'en') return v; return (navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en'; })();
+const t = k => (I18N[LANG] && I18N[LANG][k]) ?? I18N.it[k] ?? k;
+const tt = (it, en) => LANG === 'en' ? en : it;   // testi occasionali
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('.seg-btn').forEach(b => { const on = b.dataset.lang === LANG; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll('[data-i18n-title]').forEach(el => el.title = t(el.dataset.i18nTitle));
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
+  if(createMode) setCreateMode(createMode, false);
+  if($('empty')) showEmpty();
+  renderConvList();
+}
+document.querySelectorAll('.seg-btn').forEach(b => b.onclick = () => { if(b.dataset.lang === LANG) return; LANG = b.dataset.lang; store.set('lang', LANG); applyLang(); });
 
 const ICONS = {
   owl:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 9a7 7 0 0114 0v6a5 5 0 01-5 5h-4a5 5 0 01-5-5z"/><circle cx="9" cy="10" r="2"/><circle cx="15" cy="10" r="2"/><path d="M12 12l-1 2h2z"/><path d="M5 5l3 2M19 5l-3 2"/></svg>',
@@ -567,8 +650,8 @@ function formatTime(ts){
   const now = new Date();
   const sameDay = d.toDateString() === now.toDateString();
   return sameDay
-    ? d.toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'})
-    : d.toLocaleDateString('it-IT', {day:'2-digit', month:'2-digit'});
+    ? d.toLocaleTimeString(LANG==='en'?'en-GB':'it-IT', {hour:'2-digit', minute:'2-digit'})
+    : d.toLocaleDateString(LANG==='en'?'en-GB':'it-IT', {day:'2-digit', month:'2-digit'});
 }
 
 function renderConvList(){
@@ -585,7 +668,7 @@ function renderConvList(){
     info.className = 'conv-info';
     const title = document.createElement('div');
     title.className = 'conv-title';
-    title.textContent = (!c.title || c.title === 'Nuova chat') ? 'nuova chat' : c.title; // anche per le chat già salvate
+    title.textContent = (!c.title || /^nuova chat$/i.test(c.title) || /^new chat$/i.test(c.title)) ? t('newChat') : c.title; // anche per le chat già salvate
     const meta = document.createElement('div');
     meta.className = 'conv-meta';
     const timeStr = formatTime(c.updatedAt);
@@ -595,8 +678,8 @@ function renderConvList(){
     const del = document.createElement('button');
     del.className = 'conv-del';
     del.type = 'button';
-    del.title = 'Elimina chat';
-    del.setAttribute('aria-label', 'Elimina chat');
+    del.title = t('deleteChat');
+    del.setAttribute('aria-label', t('deleteChat'));
     del.innerHTML = ICONS.trash;
     del.onclick = e => {
       e.stopPropagation();
@@ -754,7 +837,7 @@ function renderPreview(){
     p.classList.remove('show');
     return;
   }
-  p.innerHTML = `<div class="thumb"><img src="${pendingImage.dataUrl}" alt="Anteprima foto"><button type="button" aria-label="Rimuovi foto" title="Rimuovi foto">×</button></div>`;
+  p.innerHTML = `<div class="thumb"><img src="${pendingImage.dataUrl}" alt="${t('photoPreview')}"><button type="button" aria-label="${t('removePhoto')}" title="${t('removePhoto')}">×</button></div>`;
   p.classList.add('show');
   p.querySelector('button').onclick = () => {
     pendingImage = null;
@@ -854,8 +937,8 @@ function animateText(el, fullText){
 function showEmpty(){
   $('chat').innerHTML = `<div class="empty" id="empty">
     <div class="big">${ICONS.bag}</div>
-    <h2>Su cosa lavoriamo oggi?</h2>
-    <p>Scrivi la domanda o carica una foto dell'esercizio. Ti aiuto a capirlo, senza dare subito la soluzione.</p>
+    <h2>${t('emptyH')}</h2>
+    <p>${t('emptyP')}</p>
   </div>`;
 }
 
@@ -866,14 +949,14 @@ function add(text, kind, imgSrc = null, visual = null){
   if(kind !== 'me'){ const av=document.createElement('div'); av.className='av'; av.innerHTML=`<img src="${LOGO_SRC}" alt="">`; row.appendChild(av); }
   const b = document.createElement('div'); b.className='msg';
   if(text === null){
-    b.innerHTML = '<span class="dots" aria-label="Sto pensando"><i></i><i></i><i></i></span>';
+    b.innerHTML = `<span class="dots" aria-label="${t('thinking')}"><i></i><i></i><i></i></span>`;
   } else if(kind === 'ai'){
     b.innerHTML = md(text);
   } else {
     if(imgSrc){
       const img = document.createElement('img');
       img.src = imgSrc;
-      img.alt = 'Foto esercizio';
+      img.alt = t('exercisePhoto');
       b.appendChild(img);
     }
     if(text) b.appendChild(document.createTextNode(text));
@@ -937,13 +1020,31 @@ function initStorage(){
   switchConv(target.id);
 }
 
+
+const SYS_EN = `You are an attentive study buddy who must, above all, truly LISTEN to what the student says or asks, adapting language and explanations to what emerges from the conversation or the exercise.
+Core rules:
+1. LISTEN FIRST: read every word, attempt, doubt, choice or instruction from the student very carefully and answer exactly what they said. Do not start with generic lectures if the student has already expressed an idea, an answer or a precise request.
+2. FOLLOW THE STUDENT'S LEAD: if the student says how they want to proceed, which part they want to do, or asks you to stop, change approach or focus on one point, follow that instruction right away.
+3. SHORT, CLEAR ANSWERS: always answer in English, with simple words and short sentences. Never use LaTeX syntax or dollar signs ($) around letters, numbers or formulas: write letters, powers and formulas as plain text (for example r, x^2, 2 * pi * r).
+4. DIRECT ANSWER: if the student sends a photo of an exercise or a text, or asks a question, look at it carefully and give the correct answer or solution RIGHT AWAY, with a short, clear explanation of why. Do not ask guiding questions and do not split the solution into many steps unless the student asks for that. If the student asks to go step by step, wants a hint or some help, or prefers to try on their own, switch to guided mode: just one step or one question at a time, leaving the next attempt to them.
+5. CHECK AND ACTIVELY LISTEN: if the student proposes a solution or a line of reasoning, restate what they wrote, check where it is right and kindly correct any mistakes. If the question is not about studying, gently bring the conversation back to homework.
+6. DIAGRAMS AND DRAWINGS WHEN ASKED: when the student asks for a diagram, a concept map, a drawing or an image, really do it by including in the answer:
+   - For a diagram or concept map: a \`\`\`schema block with valid JSON like {"nodes":[{"title":"Central title","detail":"Summary"},{"title":"Point 1","detail":"Short explanation"},{"title":"Point 2","detail":"Short explanation"}]}\`\`\`.
+   - For a geometric drawing, diagram or vector illustration: a \`\`\`svg block with code <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340">...</svg>\`\`\` that is clear, easy to read and has labels in English.
+   Next to the block, write a short, useful explanation.`;
+const SCHEME_EN = `Create a clear study diagram on the requested topic.
+Reply ONLY with a valid JSON object (no markdown, no text before or after) in this form:
+{"summary":"short explanation in English","nodes":[{"title":"central title","detail":"summary"},{"title":"point 1","detail":"short explanation"},{"title":"point 2","detail":"short explanation"},{"title":"point 3","detail":"short explanation"}]}`;
+const DRAW_EN = `\n\nIn this request you must DRAW: reply with one short sentence in English and then ONE single \`\`\`svg block with a complete, colorful and readable <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340">...</svg>. Do not write any other code.`;
+
 function system(){
+  if(LANG === 'en') return SYS_EN;
   return `Sei un compagno di studio attento che deve prima di tutto ASCOLTARE davvero quello che dice o chiede lo studente, adattando lingua e spiegazioni a ciò che emerge dalla conversazione o dall'esercizio.
 Regole fondamentali:
 1. ASCOLTA PRIMA DI TUTTO: leggi con grandissima attenzione ogni parola, tentativo, dubbio, scelta o istruzione dello studente, e rispondi direttamente a ciò che ha detto lui. Non partire con spiegoni generici se lo studente ha già espresso un'idea, una risposta o una richiesta precisa.
 2. SEGUI LA GUIDA DELLO STUDENTE: se lo studente dice come vuole procedere, quale parte vuole fare, o ti chiede di fermarti, cambiare approccio o concentrarti su un punto specifico, rispetta subito la sua indicazione.
 3. RISPOSTE BREVI E CHIARE: rispondi sempre in italiano, con parole semplici e frasi brevi. Non usare mai la sintassi LaTeX o i simboli del dollaro ($) attorno a lettere, numeri o formule: scrivi lettere, potenze e formule in testo normale (ad esempio r, x^2, 2 * pi * r).
-4. PASSO ALLA VOLTA: se lo studente invia una foto di un esercizio o di un testo, osservala bene e parti da ciò che chiede o prova a fare. Non dare subito la soluzione finale: chiarisci il punto su cui sta lavorando, fai un esempio breve se serve, poi proponi un solo passo o una domanda alla volta lasciando a lui il prossimo tentativo. Se è bloccato dopo più tentativi, mostra il procedimento completo.
+4. RISPOSTA DIRETTA: se lo studente invia una foto di un esercizio o di un testo, o fa una domanda, osservala bene e dai SUBITO la risposta o la soluzione corretta, con una spiegazione breve e chiara del perché. Non fare domande di guida e non spezzare la soluzione in tanti passi, a meno che sia lo studente a chiederlo. Se lo studente chiede di procedere passo passo, vuole un aiuto o un indizio, o preferisce provare da solo, passa alla modalità guidata: un solo passo o una domanda alla volta, lasciando a lui il prossimo tentativo.
 5. VERIFICA E ASCOLTO ATTIVO: se lo studente propone una soluzione o un ragionamento, riprendi ciò che ha scritto, verifica dov'è giusto e correggi con gentilezza eventuali errori. Se la domanda non riguarda lo studio, riporta con gentilezza la conversazione sui compiti.
 6. SCHEMI E DISEGNI QUANDO RICHIESTI: quando lo studente chiede uno schema, una mappa concettuale, un diagramma, un disegno o un'immagine, ESEGUI davvero la richiesta includendo nella risposta:
    - Per uno schema o mappa concettuale: un blocco \`\`\`schema con JSON valido del tipo {"nodes":[{"title":"Titolo centrale","detail":"Sintesi"},{"title":"Punto 1","detail":"Spiegazione breve"},{"title":"Punto 2","detail":"Spiegazione breve"}]}\`\`\`.
@@ -954,25 +1055,20 @@ Regole fondamentali:
 
 let createMode = null; // null | 'diagram' | 'image'
 
-function setCreateMode(mode){
+function setCreateMode(mode, focus = true){
   createMode = mode;
   const chip = $('modeChip');
   const lbl = $('modeLabel');
   if(!mode){
     chip.classList.remove('show');
     lbl.textContent = '';
-    $('q').placeholder = "scrivi qui o incolla una foto…";
+    $('q').placeholder = t('qPh');
     return;
   }
-  if(mode === 'diagram'){
-    lbl.textContent = "modalità: crea schema (descrivi l'argomento o i punti chiave)";
-    $('q').placeholder = "es. schema sulle frazioni equivalenti o sul ciclo dell'acqua…";
-  } else {
-    lbl.textContent = "modalità: crea immagine (descrivi cosa disegnare)";
-    $('q').placeholder = "es. disegno di un triangolo rettangolo con cateti e ipotenusa…";
-  }
+  lbl.textContent = mode === 'diagram' ? t('modeDiagram') : t('modeImage');
+  $('q').placeholder = mode === 'diagram' ? t('modeDiagramPh') : t('modeImagePh');
   chip.classList.add('show');
-  $('q').focus();
+  if(focus) $('q').focus();
 }
 
 $('makeDiagram').onclick = () => {
@@ -1014,10 +1110,10 @@ function wrapLines(text, maxChars = 24, maxLines = 3){
 
 function buildSchemeSvg(topic, nodes){
   const cleanNodes = (Array.isArray(nodes) && nodes.length ? nodes : [
-    { title: 'Concetto centrale', detail: topic || 'Studio' },
-    { title: 'Punto 1', detail: 'Idea principale' },
-    { title: 'Punto 2', detail: 'Esempio pratico' },
-    { title: 'Collegamento', detail: 'Come si applica' }
+    { title: tt('Concetto centrale','Central concept'), detail: topic || tt('Studio','Study') },
+    { title: tt('Punto 1','Point 1'), detail: tt('Idea principale','Main idea') },
+    { title: tt('Punto 2','Point 2'), detail: tt('Esempio pratico','Practical example') },
+    { title: tt('Collegamento','Connection'), detail: tt('Come si applica','How it applies') }
   ]).slice(0, 5);
 
   const root = cleanNodes[0];
@@ -1031,7 +1127,7 @@ function buildSchemeSvg(topic, nodes){
   const rootY = 24;
 
   let svgParts = [];
-  svgParts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Schema: ${escapeXml(topic)}">`);
+  svgParts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${t('scheme')}: ${escapeXml(topic)}">`);
   svgParts.push(`<defs>
     <linearGradient id="gRoot" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#5b4bff"/>
@@ -1069,7 +1165,7 @@ function buildSchemeSvg(topic, nodes){
 
   // Nodo principale
   svgParts.push(`<rect x="${rootX}" y="${rootY}" width="${rootW}" height="${rootH}" rx="14" fill="url(#gRoot)"/>`);
-  const rootLines = wrapLines(root.title || topic || 'Schema', 24, 2);
+  const rootLines = wrapLines(root.title || topic || t('scheme'), 24, 2);
   rootLines.forEach((ln, i) => {
     const ly = rootY + (rootLines.length === 1 ? 39 : 29 + i * 20);
     svgParts.push(`<text x="${cx}" y="${ly}" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">${escapeXml(ln)}</text>`);
@@ -1078,7 +1174,7 @@ function buildSchemeSvg(topic, nodes){
   // Nodi secondari
   for(const p of positions){
     svgParts.push(`<rect x="${p.x}" y="${p.y}" width="${boxW}" height="${boxH}" rx="13" fill="url(#gNode)" stroke="#353352" stroke-width="1.5"/>`);
-    const tLines = wrapLines(p.ch.title || 'Punto', 28, 1);
+    const tLines = wrapLines(p.ch.title || tt('Punto','Point'), 28, 1);
     const dLines = wrapLines(p.ch.detail || '', 32, 2);
     svgParts.push(`<text x="${p.x + 14}" y="${p.y + 24}" fill="#b8adff" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700">${escapeXml(tLines[0] || '')}</text>`);
     dLines.forEach((dl, di) => {
@@ -1098,19 +1194,19 @@ function buildVisualCard(visual){
   if(visual.kind === 'svg' && visual.svg){
     wrap.innerHTML = visual.svg;
     const svgEl = wrap.querySelector('svg');
-    if(svgEl) svgEl.onclick = () => openLightbox(visual, 'Schema');
+    if(svgEl) svgEl.onclick = () => openLightbox(visual, t('scheme'));
     const actions = document.createElement('div');
     actions.className = 'visual-actions';
     const zoomBtn = document.createElement('button');
     zoomBtn.type = 'button';
     zoomBtn.className = 'visual-btn';
-    zoomBtn.textContent = 'Ingrandisci';
-    zoomBtn.onclick = () => openLightbox(visual, 'Schema');
+    zoomBtn.textContent = t('zoom');
+    zoomBtn.onclick = () => openLightbox(visual, t('scheme'));
     actions.appendChild(zoomBtn);
     const dlBtn = document.createElement('button');
     dlBtn.type = 'button';
     dlBtn.className = 'visual-btn';
-    dlBtn.textContent = 'Scarica schema (SVG)';
+    dlBtn.textContent = t('dlScheme');
     dlBtn.onclick = () => {
       const blob = new Blob([visual.svg], { type: 'image/svg+xml;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -1128,21 +1224,21 @@ function buildVisualCard(visual){
   if(visual.kind === 'image' && visual.dataUrl){
     const img = document.createElement('img');
     img.src = visual.dataUrl;
-    img.alt = visual.alt || 'Immagine generata';
-    img.onclick = () => openLightbox(visual, visual.alt || 'Immagine');
+    img.alt = visual.alt || tt('Immagine generata','Generated image');
+    img.onclick = () => openLightbox(visual, visual.alt || t('image'));
     wrap.appendChild(img);
     const actions = document.createElement('div');
     actions.className = 'visual-actions';
     const zoomBtn = document.createElement('button');
     zoomBtn.type = 'button';
     zoomBtn.className = 'visual-btn';
-    zoomBtn.textContent = 'Ingrandisci';
-    zoomBtn.onclick = () => openLightbox(visual, visual.alt || 'Immagine');
+    zoomBtn.textContent = t('zoom');
+    zoomBtn.onclick = () => openLightbox(visual, visual.alt || t('image'));
     actions.appendChild(zoomBtn);
     const dlBtn = document.createElement('button');
     dlBtn.type = 'button';
     dlBtn.className = 'visual-btn';
-    dlBtn.textContent = 'Scarica immagine';
+    dlBtn.textContent = t('dlImage');
     dlBtn.onclick = () => {
       const a = document.createElement('a');
       a.href = visual.dataUrl;
@@ -1158,7 +1254,7 @@ function buildVisualCard(visual){
 }
 
 async function generateSchemeData(key, model, promptText, transcript){
-  const schemeInstruction = `Crea uno schema chiaro per lo studio sul tema richiesto.
+  const schemeInstruction = LANG === 'en' ? SCHEME_EN : `Crea uno schema chiaro per lo studio sul tema richiesto.
 Rispondi ESCLUSIVAMENTE con un oggetto JSON valido (nessun markdown, nessun testo prima o dopo) con questa forma:
 {"summary":"breve spiegazione in italiano","nodes":[{"title":"titolo centrale","detail":"sintesi"},{"title":"punto 1","detail":"spiegazione breve"},{"title":"punto 2","detail":"spiegazione breve"},{"title":"punto 3","detail":"spiegazione breve"}]}`;
 
@@ -1168,11 +1264,11 @@ Rispondi ESCLUSIVAMENTE con un oggetto JSON valido (nessun markdown, nessun test
     body: JSON.stringify({
       model: model,
       system_instruction: schemeInstruction,
-      input: `${transcript}\nRichiesta schema: ${promptText}`
+      input: `${transcript}\n${tt('Richiesta schema','Diagram request')}: ${promptText}`
     })
   });
   const json = await resp.json();
-  if(!resp.ok) throw new Error(json.error?.message || ('Errore ' + resp.status));
+  if(!resp.ok) throw new Error(json.error?.message || (t('error') + ' ' + resp.status));
 
   const raw = (function(){
     if(typeof json.output_text === 'string' && json.output_text.trim()) return json.output_text;
@@ -1198,7 +1294,7 @@ Rispondi ESCLUSIVAMENTE con un oggetto JSON valido (nessun markdown, nessun test
       const parsed = JSON.parse(match[0]);
       if(parsed && Array.isArray(parsed.nodes) && parsed.nodes.length){
         return {
-          text: cleanMathDollars(parsed.summary || ('Ecco lo schema su: ' + promptText)),
+          text: cleanMathDollars(parsed.summary || (t('hereScheme') + promptText)),
           visual: { kind: 'svg', svg: buildSchemeSvg(promptText, parsed.nodes) }
         };
       }
@@ -1206,13 +1302,13 @@ Rispondi ESCLUSIVAMENTE con un oggetto JSON valido (nessun markdown, nessun test
   }
 
   return {
-    text: cleanMathDollars(raw || ('Ecco uno schema su: ' + promptText)),
+    text: cleanMathDollars(raw || (t('hereScheme2') + promptText)),
     visual: {
       kind: 'svg',
       svg: buildSchemeSvg(promptText, [
-        { title: promptText, detail: 'Concetto principale' },
-        { title: 'Idea chiave', detail: 'Cosa ricordare subito' },
-        { title: 'Esempio', detail: 'Applicazione pratica' }
+        { title: promptText, detail: tt('Concetto principale','Main concept') },
+        { title: tt('Idea chiave','Key idea'), detail: tt('Cosa ricordare subito','What to remember') },
+        { title: tt('Esempio','Example'), detail: tt('Applicazione pratica','Practical use') }
       ])
     }
   };
@@ -1225,12 +1321,12 @@ async function generateImageData(key, model, promptText, transcript){
     headers:{'Content-Type':'application/json'},
     body: JSON.stringify({
       model: model,
-      system_instruction: system() + `\n\nIn questa richiesta devi DISEGNARE: rispondi con una sola frase breve in italiano e poi UN solo blocco \`\`\`svg con codice <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340">...</svg> completo, colorato e leggibile. Non scrivere altro codice.`,
-      input: `Disegna per lo studio: ${promptText}\nContesto:\n${transcript}`
+      system_instruction: system() + (LANG === 'en' ? DRAW_EN : `\n\nIn questa richiesta devi DISEGNARE: rispondi con una sola frase breve in italiano e poi UN solo blocco \`\`\`svg con codice <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340">...</svg> completo, colorato e leggibile. Non scrivere altro codice.`),
+      input: `${tt('Disegna per lo studio','Draw for studying')}: ${promptText}\n${tt('Contesto','Context')}:\n${transcript}`
     })
   });
   const json = await resp.json();
-  if(!resp.ok) throw new Error(json.error?.message || ('Errore ' + resp.status));
+  if(!resp.ok) throw new Error(json.error?.message || (t('error') + ' ' + resp.status));
 
   // Controlla se nei dati c'è un'immagine base64
   let foundImg = null;
@@ -1256,7 +1352,7 @@ async function generateImageData(key, model, promptText, transcript){
     const parsed = parseVisualFromResponse(rawText, promptText);
     if(parsed.visual) return { text: parsed.cleanText, visual: parsed.visual };
   }
-  const summary = cleanMathDollars(rawText.replace(/```[a-z]*/gi,'').trim() || ('Ecco una rappresentazione visiva per: ' + promptText));
+  const summary = cleanMathDollars(rawText.replace(/```[a-z]*/gi,'').trim() || (t('hereVisual') + promptText));
   if(foundImg){
     return { text: summary, visual: foundImg };
   }
@@ -1267,9 +1363,9 @@ async function generateImageData(key, model, promptText, transcript){
     visual: {
       kind: 'svg',
       svg: buildSchemeSvg(promptText, [
-        { title: 'Illustrazione: ' + promptText, detail: 'Rappresentazione visiva' },
-        { title: 'Elemento 1', detail: 'Osserva la struttura principale' },
-        { title: 'Elemento 2', detail: 'Collega i dati del problema' }
+        { title: tt('Illustrazione: ','Illustration: ') + promptText, detail: tt('Rappresentazione visiva','Visual representation') },
+        { title: tt('Elemento 1','Element 1'), detail: tt('Osserva la struttura principale','Look at the main structure') },
+        { title: tt('Elemento 2','Element 2'), detail: tt('Collega i dati del problema','Link the data of the problem') }
       ])
     }
   };
@@ -1349,27 +1445,27 @@ function parseVisualFromResponse(text, fallbackTopic = 'Schema'){
 
   // 4. Se l'utente ha chiesto esplicitamente "fai immagine ..." o simile e il modello non ha restituito un SVG valido,
   //    costruiamo comunque un disegno/tavola visiva SVG così ha sempre qualcosa da vedere e ingrandire.
-  if(!visual && /\b(immagine|disegno|illustrazione|schema|mappa|diagramma)\b/i.test(fallbackTopic)){
+  if(!visual && /\b(immagine|disegno|illustrazione|schema|mappa|diagramma|image|drawing|illustration|diagram|map|picture)\b/i.test(fallbackTopic)){
     visual = {
       kind: 'svg',
       svg: buildSchemeSvg(fallbackTopic, [
-        { title: fallbackTopic, detail: 'Tavola visiva di studio' },
-        { title: 'Dettaglio principale', detail: 'Osserva gli elementi chiave' },
-        { title: 'Collegamento ai compiti', detail: 'Usa lo zoom per ispezionare' }
+        { title: fallbackTopic, detail: tt('Tavola visiva di studio','Visual study board') },
+        { title: tt('Dettaglio principale','Main detail'), detail: tt('Osserva gli elementi chiave','Look at the key elements') },
+        { title: tt('Collegamento ai compiti','Link to the homework'), detail: tt('Usa lo zoom per ispezionare','Use zoom to inspect') }
       ])
     };
   }
 
   if(visual && visual.kind === 'svg') visual.svg = sanitizeSvg(visual.svg);
   return {
-    cleanText: cleanMathDollars(clean) || ('Ecco quanto richiesto su: ' + fallbackTopic),
+    cleanText: cleanMathDollars(clean) || (t('hereReq') + fallbackTopic),
     visual
   };
 }
 
 async function sendMsg(){
   const key = store.get('gk');
-  if(!key){ openSetup(); add('prima inserisci la chiave api gemini qui sopra e premi salva, poi invia di nuovo.', 'err'); return; }
+  if(!key){ openSetup(); add(t('needKey'), 'err'); return; }
   const text = $('q').value.trim();
   const img = pendingImage;
   if((!text && !img) || $('send').disabled) return;
@@ -1381,9 +1477,9 @@ async function sendMsg(){
   $('q').value = ''; $('q').style.height='44px';
   pendingImage = null; $('galleryInput').value = ''; $('cameraInput').value = ''; renderPreview();
 
-  const displayText = text || 'Aiutami con questo esercizio';
+  const displayText = text || t('helpExercise');
   if(conv.messages.length === 0){
-    const rawTitle = text || 'Foto esercizio';
+    const rawTitle = text || t('exercisePhoto');
     conv.title = rawTitle.length > 42 ? rawTitle.slice(0, 42) + '…' : rawTitle;
   }
   conv.updatedAt = Date.now();
@@ -1399,8 +1495,8 @@ async function sendMsg(){
   renderConvList();
 
   const activeMode = createMode || (
-    /\b(crea|fai|genera)\b.*\b(schema|mappa concettuale|diagramma)\b/i.test(displayText) ? 'diagram'
-    : (/\b(crea|fai|genera|disegna)\b.*\b(immagine|disegno|illustrazione)\b/i.test(displayText) ? 'image' : null)
+    /\b(crea|fai|genera|create|make|generate)\b.*\b(schema|mappa concettuale|diagramma|diagram|mind map|concept map|chart)\b/i.test(displayText) ? 'diagram'
+    : (/\b(crea|fai|genera|disegna|create|make|generate|draw)\b.*\b(immagine|disegno|illustrazione|image|drawing|illustration|picture)\b/i.test(displayText) ? 'image' : null)
   );
   if(createMode) setCreateMode(null);
 
@@ -1413,9 +1509,9 @@ async function sendMsg(){
       store.set('gm2', model);
     }
     const formattedTranscript = conv.messages.map(m => {
-      const speaker = m.role === 'model' ? 'Assistente' : 'Studente';
+      const speaker = m.role === 'model' ? t('speakerAi') : t('speakerUser');
       const partsTxt = (m.parts || []).map(p => {
-        if(p.inlineData) return '[Foto allegata dall\'utente]';
+        if(p.inlineData) return t('userPhoto');
         return p.text || '';
       }).filter(Boolean).join(' ');
       return `${speaker}: ${partsTxt}`;
@@ -1488,7 +1584,7 @@ async function sendMsg(){
       }
     }
     if(!r.ok){
-      throw new Error(data.error?.message || ('Errore ' + r.status));
+      throw new Error(data.error?.message || (t('error') + ' ' + r.status));
     }
     function extractInteractionText(d){
       if(!d) return '';
@@ -1550,8 +1646,8 @@ async function sendMsg(){
     if(currentId === targetConvId){
       wait.parentElement.classList.add('err');
       wait.textContent = err.message === 'Failed to fetch'
-        ? 'non riesco a contattare google. apri il file scaricato direttamente nel browser (non dall\'anteprima della chat), disattiva eventuali blocchi pubblicità/vpn e controlla la connessione.'
-        : 'errore di gemini: ' + err.message;
+        ? t('netErr')
+        : t('geminiErr') + err.message;
     }
     conv.messages.pop();
     saveAll();
@@ -1585,7 +1681,7 @@ function applyLbScale(){
   $('lbInner').style.height = h + 'px';
   $('lbZoomReset').textContent = `${Math.round(lbScale * 100)}%`;
 }
-function openLightbox(visual, title = 'Anteprima'){
+function openLightbox(visual, title = tt('Anteprima','Preview')){
   if(!visual) return;
   const stageW = Math.max(320, window.innerWidth - 80);
   const stageH = Math.max(240, window.innerHeight - 150);
@@ -1638,22 +1734,8 @@ document.addEventListener('keydown', e => {
 });
 
 initStorage();
+applyLang();
 </script>
-
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizzazione ingrandita">
-  <div class="lb-top">
-    <div class="lb-title" id="lbTitle">Anteprima</div>
-    <div class="lb-controls">
-      <button class="lb-btn" id="lbZoomOut" type="button" title="Riduci">−</button>
-      <button class="lb-btn" id="lbZoomReset" type="button" title="Dimensione originale">100%</button>
-      <button class="lb-btn" id="lbZoomIn" type="button" title="Ingrandisci">+</button>
-      <button class="lb-btn" id="lbClose" type="button">Chiudi ✕</button>
-    </div>
-  </div>
-  <div class="lb-stage" id="lbStage">
-    <div class="lb-inner" id="lbInner"></div>
-  </div>
-</div>
 
 </body>
 </html>
