@@ -48,7 +48,7 @@ select{field-sizing:content;text-align:center;text-align-last:center}
 :focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
 textarea:focus-visible,#q:focus-visible{outline:none}
 #setup{display:none;margin:0 18px 8px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
-#setup.show{display:block;animation:textFadeUp .3s cubic-bezier(.22,1,.36,1) both}
+#setup.show{display:block}
 #setup p{margin:0 0 10px;color:var(--muted);font-size:.92rem}
 #setup .row{display:flex;gap:8px;margin-top:8px}
 #setup input{flex:1;min-width:0;background:#000;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -110,7 +110,7 @@ textarea::placeholder,input::placeholder{color:#6a6884}
   border-radius:18px;box-shadow:0 14px 34px -8px rgba(0,0,0,.85);
   flex-direction:column;gap:4px;transform-origin:bottom left;
 }
-#imgMenu.show{display:flex;animation:popMenu .2s cubic-bezier(.22,1,.36,1) both}
+#imgMenu.show{display:flex}
 .menu-item{
   display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;
   border:0;border-radius:12px;background:transparent;color:var(--ink);
@@ -298,7 +298,7 @@ textarea::placeholder,input::placeholder{color:#6a6884}
   justify-content:space-between;
   gap:8px;
 }
-.mode-chip.show{display:flex;animation:textFadeUp .2s ease both}
+.mode-chip.show{display:flex}
 .mode-chip button{
   background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:.9rem;padding:0 4px;
 }
@@ -314,7 +314,7 @@ textarea::placeholder,input::placeholder{color:#6a6884}
   display:none;flex-direction:column;
   padding:env(safe-area-inset-top,12px) 16px calc(16px + env(safe-area-inset-bottom,0px));
 }
-#lightbox.show{display:flex;animation:textFadeUp .2s ease both}
+#lightbox.show{display:flex}
 .lb-top{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:6px 4px 12px;
@@ -352,6 +352,28 @@ textarea::placeholder,input::placeholder{color:#6a6884}
   border-radius:12px;
 }
 
+.quiz{margin-top:10px;border:1px solid var(--line);background:var(--surface2);border-radius:16px;padding:14px;max-width:100%}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);margin-bottom:8px}
+.quiz-bar{height:5px;border-radius:5px;background:#000;overflow:hidden;margin-bottom:12px}
+.quiz-bar i{display:block;height:100%;background:linear-gradient(90deg,#5b4bff,#b08cff);transition:width .35s}
+.quiz-q{font-weight:600;line-height:1.4;margin:0 0 10px}
+.quiz-opts{display:grid;gap:8px}
+.quiz-opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.quiz-opt:hover:not(:disabled){border-color:var(--brand)}
+.quiz-opt:disabled{cursor:default}
+.quiz-opt b{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;background:#000;border:1px solid var(--line)}
+.quiz-opt.ok{border-color:#3ecf8e;background:rgba(62,207,142,.12)}
+.quiz-opt.bad{border-color:var(--err);background:rgba(255,92,138,.12)}
+.quiz-exp{margin-top:10px;font-size:.9rem;border-left:3px solid var(--brand);padding-left:10px}
+.quiz-exp strong.ok{color:#3ecf8e}.quiz-exp strong.bad{color:var(--err)}
+.quiz-next{margin-top:12px;display:flex;justify-content:flex-end}
+.quiz-score{text-align:center;padding:4px 0 8px}
+.quiz-score .big{font-size:2.3rem;font-weight:700;background:linear-gradient(90deg,#8a7bff,#b08cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.quiz-score p{margin:4px 0 0;color:var(--muted)}
+.quiz-rev{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:12px;font-size:.9rem}
+.quiz-rev h4{margin:0;font-size:.82rem;color:var(--muted);font-weight:600}
+.quiz-rev .ri div{margin-top:3px}
+.quiz-rev .no{color:var(--err)}.quiz-rev .yes{color:#3ecf8e}
 .lang-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
 .lang-row>span{color:var(--muted);font-size:.92rem}
 .seg{display:inline-flex;background:#000;border:1px solid var(--line);border-radius:999px;padding:3px}
@@ -435,6 +457,62 @@ header{padding-top:12px;padding-bottom:10px}
   .conv-item.active:hover{background:var(--surface2)}
 }
 
+/* ---------- piccole animazioni extra ---------- */
+/* entrata + uscita (nei browser datati compaiono/spariscono di scatto) */
+#setup,#imgMenu,.mode-chip,#lightbox{
+  opacity:0;
+  transition:opacity .22s ease,transform .22s var(--ease-smooth),display .22s allow-discrete;
+}
+#setup,.mode-chip{transform:translateY(8px)}
+#imgMenu{transform:translateY(10px) scale(.92)}
+#setup.show,#imgMenu.show,.mode-chip.show,#lightbox.show{opacity:1;transform:none}
+@starting-style{
+  #setup.show,#imgMenu.show,.mode-chip.show,#lightbox.show{opacity:0}
+  #setup.show,.mode-chip.show{transform:translateY(8px)}
+  #imgMenu.show{transform:translateY(10px) scale(.92)}
+}
+#lightbox.show .lb-inner{animation:popSpring .3s var(--ease-spring) backwards}
+
+/* pulsanti che non reagivano */
+.visual-btn,.lb-btn,.seg-btn,.conv-del,.quiz-opt,.mode-chip button,select{
+  transition:transform .2s var(--ease-spring),background .2s,border-color .2s,color .2s,opacity .2s;
+}
+.visual-btn:active,.lb-btn:active,.seg-btn:active,.quiz-opt:not(:disabled):active,select:active{transform:scale(.95)}
+.conv-del:active,.mode-chip button:active{transform:scale(.8)}
+.icon .ico,.mode-chip button{transition:transform .25s var(--ease-spring)}
+#newBtn:hover .ico,#closeDrawer:hover .ico{transform:rotate(90deg)}
+#keyBtn:hover .ico{transform:rotate(60deg)}
+.mode-chip button:hover{transform:scale(1.2)}
+#send .ico{transition:transform .22s var(--ease-spring)}
+#send:not(:disabled):hover .ico{transform:translate(2px,-2px)}
+.logo{animation:popSpring .45s var(--ease-spring) backwards}
+
+/* contenuti che comparivano di scatto */
+#drawer.stagger .conv-item{animation:lineGlide .3s var(--ease-smooth) backwards}
+#drawer.stagger .conv-item:nth-child(2){animation-delay:.04s}
+#drawer.stagger .conv-item:nth-child(3){animation-delay:.08s}
+#drawer.stagger .conv-item:nth-child(4){animation-delay:.12s}
+#drawer.stagger .conv-item:nth-child(n+5){animation-delay:.16s}
+.gen-visual,.quiz{animation:popSpring .34s var(--ease-smooth) backwards}
+.quiz .q-in{animation:lineGlide .3s var(--ease-smooth) backwards}
+.quiz-opt.q-in:nth-child(2){animation-delay:.05s}
+.quiz-opt.q-in:nth-child(3){animation-delay:.1s}
+.quiz-opt.q-in:nth-child(n+4){animation-delay:.15s}
+.quiz-opt.just.ok{animation:okPop .4s var(--ease-spring)}
+.quiz-opt.just.bad{animation:shake .35s ease}
+.quiz-score .big.q-in{animation:popSpring .5s var(--ease-spring) backwards}
+.row-msg .msg.shake{animation:shake .35s ease}
+@keyframes okPop{50%{transform:scale(1.035)}}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+
+@media (prefers-reduced-motion:reduce){
+  #setup,#imgMenu,.mode-chip,#lightbox,.visual-btn,.lb-btn,.seg-btn,.conv-del,.quiz-opt,.mode-chip button,select,.icon .ico,#send .ico,.quiz-bar i{transition:none !important}
+  .logo,#lightbox.show .lb-inner,#drawer.stagger .conv-item,.gen-visual,.quiz,.quiz .q-in,.quiz-opt.just.ok,.quiz-opt.just.bad,.quiz-score .big.q-in,.row-msg .msg.shake{animation:none !important}
+}
+@media (hover:none){
+  #newBtn:hover .ico,#closeDrawer:hover .ico,#keyBtn:hover .ico,#send:not(:disabled):hover .ico{transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -516,6 +594,10 @@ header{padding-top:12px;padding-bottom:10px}
           <svg class="ico" viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></svg>
           <span data-i18n="makeImage">Crea immagine</span>
         </button>
+        <button class="menu-item" id="makeQuiz" type="button" role="menuitem">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.6a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1 1-1.1 1.8"/><path d="M12 17.2v.01"/></svg>
+          <span data-i18n="makeQuiz">Crea quiz</span>
+        </button>
       </div>
     </div>
     <textarea id="q" rows="1" placeholder="scrivi qui o incolla una foto…" aria-label="Messaggio" data-i18n-ph="qPh" data-i18n-aria="message"></textarea>
@@ -558,7 +640,7 @@ const I18N = {
     apiSettings:'Impostazioni chiave API',apiKey:'Chiave API',
     setupP:'Inserisci la tua chiave API di Google Gemini (gratis su aistudio.google.com). Resta salvata solo in questo browser.',
     keyPh:'chiave api gemini',modelPh:'modello (es. gemini-3.5-flash-lite)',save:'Salva',cancelMode:'Annulla modalità',addPhoto:'Aggiungi foto',
-    takePhoto:'Scatta una foto',pickGallery:'Scegli dalla galleria',makeDiagram:'Crea schema',makeImage:'Crea immagine',
+    takePhoto:'Scatta una foto',pickGallery:'Scegli dalla galleria',makeDiagram:'Crea schema',makeImage:'Crea immagine',makeQuiz:'Crea quiz',
     qPh:'scrivi qui o incolla una foto…',message:'Messaggio',send:'Invia',zoomedView:'Visualizzazione ingrandita',zoomOut:'Riduci',
     originalSize:'Dimensione originale',zoomIn:'Ingrandisci',closeX:'Chiudi ✕',
     deleteChat:'Elimina chat',photoPreview:'Anteprima foto',removePhoto:'Rimuovi foto',
@@ -566,6 +648,10 @@ const I18N = {
     thinking:'Sto pensando',exercisePhoto:'Foto esercizio',helpExercise:'Aiutami con questo esercizio',
     modeDiagram:"modalità: crea schema (descrivi l'argomento o i punti chiave)",modeDiagramPh:"es. schema sulle frazioni equivalenti o sul ciclo dell'acqua…",
     modeImage:'modalità: crea immagine (descrivi cosa disegnare)',modeImagePh:'es. disegno di un triangolo rettangolo con cateti e ipotenusa…',
+    modeQuiz:'modalità: crea quiz (scrivi l\'argomento, anche con il numero di domande)',modeQuizPh:'es. 5 domande sulle frazioni…',hereQuiz:'Ecco il tuo quiz: ',
+    quizQ:'Domanda',quizNext:'Avanti',quizSeeResult:'Vedi risultato',quizCorrect:'Giusto!',quizWrong:'Sbagliato.',quizScore:'Punteggio',quizRetry:'Rifai il quiz',
+    quizPerfect:'Perfetto! Hai risposto bene a tutto.',quizGood:'Bel lavoro! Ripassa gli errori qui sotto.',quizKeep:'Ripassa gli errori qui sotto e riprova.',
+    quizReview:'Da ripassare',quizYourAns:'La tua risposta',quizRightAns:'Risposta corretta',quizFail:'non sono riuscito a creare il quiz, riprova.',
     scheme:'Schema',image:'Immagine',zoom:'Ingrandisci',dlScheme:'Scarica schema (SVG)',dlImage:'Scarica immagine',error:'Errore',
     needKey:'prima inserisci la chiave api gemini qui sopra e premi salva, poi invia di nuovo.',
     netErr:"non riesco a contattare google. apri il file scaricato direttamente nel browser (non dall'anteprima della chat), disattiva eventuali blocchi pubblicità/vpn e controlla la connessione.",
@@ -576,7 +662,7 @@ const I18N = {
     apiSettings:'API key settings',apiKey:'API key',
     setupP:'Enter your Google Gemini API key (free at aistudio.google.com). It is saved only in this browser.',
     keyPh:'gemini api key',modelPh:'model (e.g. gemini-3.5-flash-lite)',save:'Save',cancelMode:'Cancel mode',addPhoto:'Add photo',
-    takePhoto:'Take a photo',pickGallery:'Choose from gallery',makeDiagram:'Create diagram',makeImage:'Create image',
+    takePhoto:'Take a photo',pickGallery:'Choose from gallery',makeDiagram:'Create diagram',makeImage:'Create image',makeQuiz:'Create quiz',
     qPh:'type here or paste a photo…',message:'Message',send:'Send',zoomedView:'Enlarged view',zoomOut:'Zoom out',
     originalSize:'Original size',zoomIn:'Zoom in',closeX:'Close ✕',
     deleteChat:'Delete chat',photoPreview:'Photo preview',removePhoto:'Remove photo',
@@ -584,6 +670,10 @@ const I18N = {
     thinking:'Thinking',exercisePhoto:'Exercise photo',helpExercise:'Help me with this exercise',
     modeDiagram:'mode: create diagram (describe the topic or key points)',modeDiagramPh:'e.g. diagram of equivalent fractions or the water cycle…',
     modeImage:'mode: create image (describe what to draw)',modeImagePh:'e.g. drawing of a right triangle with legs and hypotenuse…',
+    modeQuiz:'mode: create quiz (write the topic, optionally with the number of questions)',modeQuizPh:'e.g. 5 questions on fractions…',hereQuiz:'Here is your quiz: ',
+    quizQ:'Question',quizNext:'Next',quizSeeResult:'See result',quizCorrect:'Correct!',quizWrong:'Wrong.',quizScore:'Score',quizRetry:'Retake quiz',
+    quizPerfect:'Perfect! You got everything right.',quizGood:'Nice work! Review the mistakes below.',quizKeep:'Review the mistakes below and try again.',
+    quizReview:'To review',quizYourAns:'Your answer',quizRightAns:'Correct answer',quizFail:"I couldn't create the quiz, please try again.",
     scheme:'Diagram',image:'Image',zoom:'Zoom',dlScheme:'Download diagram (SVG)',dlImage:'Download image',error:'Error',
     needKey:'first enter your gemini api key above and press save, then send again.',
     netErr:"can't reach google. open the downloaded file directly in the browser (not from a chat preview), turn off any ad blocker/vpn and check your connection.",
@@ -639,6 +729,9 @@ function toggleDrawer(force){
   $('drawer').classList.toggle('show', open);
   $('backdrop').classList.toggle('show', open);
   if(open) renderConvList();
+  $('drawer').classList.toggle('stagger', open);
+  clearTimeout(toggleDrawer.timer);
+  if(open) toggleDrawer.timer = setTimeout(() => $('drawer').classList.remove('stagger'), 600);
 }
 $('menuBtn').onclick = () => toggleDrawer(true);
 $('closeDrawer').onclick = () => toggleDrawer(false);
@@ -1053,7 +1146,7 @@ Regole fondamentali:
 }
 
 
-let createMode = null; // null | 'diagram' | 'image'
+let createMode = null; // null | 'diagram' | 'image' | 'quiz'
 
 function setCreateMode(mode, focus = true){
   createMode = mode;
@@ -1061,12 +1154,12 @@ function setCreateMode(mode, focus = true){
   const lbl = $('modeLabel');
   if(!mode){
     chip.classList.remove('show');
-    lbl.textContent = '';
     $('q').placeholder = t('qPh');
     return;
   }
-  lbl.textContent = mode === 'diagram' ? t('modeDiagram') : t('modeImage');
-  $('q').placeholder = mode === 'diagram' ? t('modeDiagramPh') : t('modeImagePh');
+  const K = {diagram:['modeDiagram','modeDiagramPh'], image:['modeImage','modeImagePh'], quiz:['modeQuiz','modeQuizPh']}[mode];
+  lbl.textContent = t(K[0]);
+  $('q').placeholder = t(K[1]);
   chip.classList.add('show');
   if(focus) $('q').focus();
 }
@@ -1078,6 +1171,10 @@ $('makeDiagram').onclick = () => {
 $('makeImage').onclick = () => {
   toggleImgMenu(false);
   setCreateMode('image');
+};
+$('makeQuiz').onclick = () => {
+  toggleImgMenu(false);
+  setCreateMode('quiz');
 };
 $('clearMode').onclick = () => setCreateMode(null);
 
@@ -1186,8 +1283,176 @@ function buildSchemeSvg(topic, nodes){
   return svgParts.join('');
 }
 
+
+/* ---------- quiz ---------- */
+function shuffleArr(a){ for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function normalizeQuiz(raw){
+  if(!raw || !Array.isArray(raw.questions)) return null;
+  const out = [];
+  for(const q of raw.questions){
+    const text = cleanMathDollars(String(q.question || q.q || '').trim());
+    let opts = (Array.isArray(q.options) ? q.options : []).map(o => cleanMathDollars(String(o).replace(/^\s*[A-Fa-f][\)\.:]\s+/, '').trim())).filter(Boolean).slice(0, 6);
+    let ans = q.answer;
+    if(typeof ans === 'string' && /^[A-Fa-f]$/.test(ans.trim())) ans = ans.trim().toUpperCase().charCodeAt(0) - 65;
+    ans = parseInt(ans, 10);
+    if(!text || opts.length < 2 || !(ans >= 0 && ans < opts.length)) continue;
+    let order = opts.map((_, i) => i);
+    if(opts.length > 2) order = shuffleArr(order);          // niente risposta sempre nella stessa posizione
+    out.push({
+      q: text,
+      options: order.map(i => opts[i]),
+      answer: order.indexOf(ans),
+      explanation: cleanMathDollars(String(q.explanation || '').trim())
+    });
+  }
+  if(!out.length) return null;
+  return { title: cleanMathDollars(String(raw.title || '').trim()), questions: out, state: { i: 0, picks: [] } };
+}
+
+function buildQuizCard(visual){
+  const quiz = visual.quiz;
+  const st = quiz.state || (quiz.state = { i: 0, picks: [] });
+  const n = quiz.questions.length;
+  const wrap = document.createElement('div');
+  wrap.className = 'quiz';
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; };
+  const LET = 'ABCDEF';
+
+  let shownQ = null, barPct = null, justPicked = false;
+  const enter = (...els) => els.forEach(e => e.classList.add('q-in'));
+
+  function render(){
+    wrap.innerHTML = '';
+    if(st.i >= n) return renderResult();
+    const q = quiz.questions[st.i];
+    const picked = st.picks[st.i];
+    const answered = picked !== undefined && picked !== null;
+
+    const top = el('div', 'quiz-top');
+    top.append(el('span', '', quiz.title || 'Quiz'), el('span', '', `${t('quizQ')} ${st.i + 1}/${n}`));
+    const bar = el('div', 'quiz-bar'); const fill = el('i'); const pct = (st.i + (answered ? 1 : 0)) / n * 100; fill.style.width = pct + '%'; bar.append(fill);
+    const isNew = shownQ !== st.i; shownQ = st.i;
+    if(barPct !== null && barPct !== pct && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && fill.animate) fill.animate([{width: barPct + '%'}, {width: pct + '%'}], {duration: 350, easing: 'ease'});
+    barPct = pct;
+    wrap.append(top, bar, el('p', 'quiz-q', q.q));
+
+    const opts = el('div', 'quiz-opts');
+    q.options.forEach((o, i) => {
+      const b = el('button', 'quiz-opt'); b.type = 'button'; b.disabled = answered;
+      b.append(el('b', '', LET[i]), el('span', '', o));
+      if(answered){
+        if(i === q.answer) b.classList.add('ok');
+        else if(i === picked) b.classList.add('bad');
+      }
+      if(justPicked && (i === q.answer || i === picked)) b.classList.add('just');
+      if(isNew && !justPicked) enter(b);
+      b.onclick = () => { st.picks[st.i] = i; saveAll(); justPicked = true; render(); };
+      opts.append(b);
+    });
+    wrap.append(opts);
+    if(isNew) enter(wrap.querySelector('.quiz-q'));
+
+    if(answered){
+      const ok = picked === q.answer;
+      const exp = el('div', 'quiz-exp');
+      const head = el('strong', ok ? 'ok' : 'bad', ok ? t('quizCorrect') : t('quizWrong'));
+      exp.append(head);
+      if(q.explanation) exp.append(document.createTextNode(' ' + q.explanation));
+      wrap.append(exp);
+      const nx = el('div', 'quiz-next');
+      const btn = el('button', 'visual-btn', st.i + 1 >= n ? t('quizSeeResult') : t('quizNext')); btn.type = 'button';
+      btn.onclick = () => { st.i++; saveAll(); render(); };
+      nx.append(btn); wrap.append(nx);
+      if(justPicked) enter(exp, nx);
+    }
+    justPicked = false;
+  }
+
+  function renderResult(){
+    const score = quiz.questions.filter((q, i) => st.picks[i] === q.answer).length;
+    const ratio = score / n;
+    const box = el('div', 'quiz-score');
+    box.append(el('div', 'big', `${score}/${n}`), el('p', '', ratio === 1 ? t('quizPerfect') : ratio >= 0.6 ? t('quizGood') : t('quizKeep')));
+    wrap.append(box);
+    enter(box.firstChild);
+    shownQ = null; barPct = null;
+    const wrong = quiz.questions.map((q, i) => ({ q, i })).filter(x => st.picks[x.i] !== x.q.answer);
+    if(wrong.length){
+      const rev = el('div', 'quiz-rev');
+      rev.append(el('h4', '', t('quizReview')));
+      wrong.forEach(({ q, i }) => {
+        const item = el('div', 'ri');
+        item.append(el('strong', '', `${i + 1}. ${q.q}`));
+        const mine = st.picks[i];
+        const a = el('div', 'no', `${t('quizYourAns')}: ${mine != null ? q.options[mine] : '—'}`);
+        const b = el('div', 'yes', `${t('quizRightAns')}: ${q.options[q.answer]}`);
+        item.append(a, b);
+        if(q.explanation) item.append(el('div', '', q.explanation));
+        rev.append(item);
+      });
+      wrap.append(rev);
+      enter(rev);
+    }
+    const nx = el('div', 'quiz-next');
+    const btn = el('button', 'visual-btn', t('quizRetry')); btn.type = 'button';
+    btn.onclick = () => { st.i = 0; st.picks = []; saveAll(); render(); };
+    nx.append(btn); wrap.append(nx);
+  }
+
+  render();
+  return wrap;
+}
+
+function quizInstruction(n){
+  if(LANG === 'en') return `Create a multiple-choice quiz of ${n} questions on the requested topic, suitable for a student (use the conversation context if useful: if an exercise or specific subject was discussed, base the quiz on it).
+Reply ONLY with a valid JSON object (no markdown, no text before or after) in this form:
+{"title":"short quiz title","questions":[{"question":"question text","options":["option A","option B","option C","option D"],"answer":0,"explanation":"short explanation (1-2 sentences) of why the answer is correct"}]}
+Rules: exactly 4 options per question (only 2 for true/false), only one correct, "answer" is the 0-3 index of the correct option, plausible wrong options, difficulty increasing, write in English, no LaTeX or dollar signs ($): write formulas as plain text, and do not put letters like "A)" inside the options.`;
+  return `Crea un quiz a risposta multipla di ${n} domande sul tema richiesto, adatto a uno studente (usa il contesto della conversazione se utile: se si è parlato di un esercizio o di un argomento specifico, basa il quiz su quello).
+Rispondi ESCLUSIVAMENTE con un oggetto JSON valido (nessun markdown, nessun testo prima o dopo) con questa forma:
+{"title":"titolo breve del quiz","questions":[{"question":"testo della domanda","options":["opzione A","opzione B","opzione C","opzione D"],"answer":0,"explanation":"breve spiegazione (1-2 frasi) del perché la risposta è corretta"}]}
+Regole: esattamente 4 opzioni per domanda (solo 2 per vero/falso), una sola corretta, "answer" è l'indice 0-3 dell'opzione corretta, risposte sbagliate plausibili, difficoltà crescente, scrivi in italiano, niente LaTeX né simboli del dollaro ($): scrivi le formule in testo semplice e non mettere lettere come "A)" dentro le opzioni.`;
+}
+
+async function generateQuizData(key, model, promptText, transcript){
+  const m = promptText.match(/(\d{1,2})\s*(domande|quesiti|questions)/i);
+  const n = Math.min(15, Math.max(3, m ? parseInt(m[1], 10) : 5));
+  const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/interactions?key=${encodeURIComponent(key)}`, {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({
+      model: model,
+      system_instruction: quizInstruction(n),
+      input: `${transcript}\n${tt('Richiesta quiz','Quiz request')}: ${promptText}`
+    })
+  });
+  const json = await resp.json();
+  if(!resp.ok) throw new Error(json.error?.message || (t('error') + ' ' + resp.status));
+  let raw = typeof json.output_text === 'string' ? json.output_text : '';
+  if(!raw.trim()){
+    const chunks = [];
+    (function scan(x){
+      if(!x || typeof x === 'string') return;
+      if(Array.isArray(x)) return x.forEach(scan);
+      if(typeof x.text === 'string') chunks.push(x.text);
+      for(const [k, v] of Object.entries(x)) if(k !== 'input' && k !== 'system_instruction') scan(v);
+    })(json);
+    raw = chunks.join('');
+  }
+  const mt = raw.match(/\{[\s\S]*\}/);
+  let quiz = null;
+  if(mt){
+    try{ quiz = normalizeQuiz(JSON.parse(mt[0])); }
+    catch(e){ try{ quiz = normalizeQuiz(JSON.parse(mt[0].replace(/,\s*([}\]])/g, '$1'))); }catch(err){} }
+  }
+  if(!quiz) throw new Error(t('quizFail'));
+  return { text: t('hereQuiz') + (quiz.title || promptText), visual: { kind: 'quiz', quiz } };
+}
+
 function buildVisualCard(visual){
   if(!visual) return null;
+  if(visual.kind === 'quiz' && visual.quiz) return buildQuizCard(visual);
   const wrap = document.createElement('div');
   wrap.className = 'gen-visual';
 
@@ -1495,7 +1760,8 @@ async function sendMsg(){
   renderConvList();
 
   const activeMode = createMode || (
-    /\b(crea|fai|genera|create|make|generate)\b.*\b(schema|mappa concettuale|diagramma|diagram|mind map|concept map|chart)\b/i.test(displayText) ? 'diagram'
+    /\b(crea|fai|fammi|genera|prepara|preparami|dammi|make|create|generate|give me|prepare)\b.*\b(quiz|test|verifica|domande|questions|questionnaire)\b|\b(interrogami|quiz me|test me|mettimi alla prova)\b/i.test(displayText) ? 'quiz'
+    : /\b(crea|fai|genera|create|make|generate)\b.*\b(schema|mappa concettuale|diagramma|diagram|mind map|concept map|chart)\b/i.test(displayText) ? 'diagram'
     : (/\b(crea|fai|genera|disegna|create|make|generate|draw)\b.*\b(immagine|disegno|illustrazione|image|drawing|illustration|picture)\b/i.test(displayText) ? 'image' : null)
   );
   if(createMode) setCreateMode(null);
@@ -1517,10 +1783,12 @@ async function sendMsg(){
       return `${speaker}: ${partsTxt}`;
     }).join('\n');
 
-    if(activeMode === 'diagram' || activeMode === 'image'){
+    if(activeMode === 'diagram' || activeMode === 'image' || activeMode === 'quiz'){
       const genResult = activeMode === 'diagram'
         ? await generateSchemeData(key, model, displayText, formattedTranscript)
-        : await generateImageData(key, model, displayText, formattedTranscript);
+        : activeMode === 'quiz'
+          ? await generateQuizData(key, model, displayText, formattedTranscript)
+          : await generateImageData(key, model, displayText, formattedTranscript);
       conv.messages.push({role:'model', parts:[{text:genResult.text}], visual: genResult.visual});
       conv.updatedAt = Date.now();
       saveAll();
@@ -1645,6 +1913,7 @@ async function sendMsg(){
   }catch(err){
     if(currentId === targetConvId){
       wait.parentElement.classList.add('err');
+      wait.classList.add('shake');
       wait.textContent = err.message === 'Failed to fetch'
         ? t('netErr')
         : t('geminiErr') + err.message;
@@ -1721,7 +1990,7 @@ function openLightbox(visual, title = tt('Anteprima','Preview')){
 }
 function closeLightbox(){
   $('lightbox').classList.remove('show');
-  $('lbInner').innerHTML = '';
+  setTimeout(() => { if(!$('lightbox').classList.contains('show')) $('lbInner').innerHTML = ''; }, 240);
   lbScale = 1;
 }
 $('lbZoomIn').onclick = () => { lbScale = Math.min(3, +(lbScale + 0.25).toFixed(2)); applyLbScale(); };
